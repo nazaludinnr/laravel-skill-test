@@ -2,16 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\PostResource;
+use App\Models\Post;
 use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display a listing of the post resource with limit 20.
      */
     public function index()
     {
-        //
+        $post = Post::with('user')->active()->paginate(20);
+
+        return PostResource::collection($post);
     }
 
     /**
@@ -31,11 +35,15 @@ class PostController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Display the specified post resource.
      */
-    public function show(string $id)
+    public function show(Post $post)
     {
-        //
+        if (! $post->published_at || $post->published_at > now()) {
+            abort(404);
+        }
+
+        return new PostResource($post);
     }
 
     /**
