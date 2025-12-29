@@ -24,6 +24,7 @@ class UpdatePostRequest extends FormRequest
         return [
             'title' => 'sometimes|required|string|max:255',
             'content' => 'sometimes|required|string',
+            'is_draft' => 'sometimes|required|boolean',
             'published_at' => 'nullable|date',
         ];
     }

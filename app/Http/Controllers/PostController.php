@@ -45,7 +45,7 @@ class PostController extends Controller
      */
     public function show(Post $post)
     {
-        if (! $post->published_at || $post->published_at > now()) {
+        if ($post->is_draft || ! $post->published_at || $post->published_at > now()) {
             abort(404);
         }
 
